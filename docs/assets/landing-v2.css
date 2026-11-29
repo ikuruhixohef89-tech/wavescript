@@ -1,0 +1,476 @@
+/* WaveScript landing v2. Dark glass and graphite, mint light.
+   Without JS (and with reduced motion) the film is a column of ordinary blocks; html.film-live pins it. */
+
+/* ---------------------------------------------------------------- fonts (files are local, SIL OFL 1.1) */
+
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+20BD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/geist-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/geist-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/geist-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+20BD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/geist-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/geist-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/geist-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/geist-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/geist-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+20BD; }
+
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F; }
+
+/* Georgia shaped like Cormorant Garamond until the real font arrives, so the big headings do not jump */
+@font-face { font-family: "Cormorant Fallback"; src: local("Georgia"); size-adjust: 84%; ascent-override: 110%; descent-override: 34%; line-gap-override: 0%; }
+
+/* ---------------------------------------------------------------- tokens */
+
+:root {
+  color-scheme: dark;
+  --page: #0b0e0f;
+  --panel: #141819;
+  --panel-2: #1b2022;
+  --line: #262c2e;
+  --hair: rgb(255 255 255 / 0.08);
+  --text: #f4f4f5;
+  --text-2: #a8a8b3;
+  --text-3: #8b8b96;
+  --mint: #34e0a1;
+  --mint-ink: #06281c;
+  --mint-soft: rgb(52 224 161 / 0.12);
+  --haze: #2e3e3c;
+
+  --serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
+  --sans: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --r-panel: 24px;
+  --r-control: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 64px;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+
+/* ---------------------------------------------------------------- base */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  font-feature-settings: "ss01";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: var(--mint); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: #6ff0c1; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+h1, h2 { font-family: var(--serif); letter-spacing: -0.01em; line-height: 1.04; }
+h3 { font-size: 1.12rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.005em; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; }
+em { font-style: italic; }
+strong { font-weight: 600; }
+[hidden] { display: none !important; }
+
+.wrap { width: min(1200px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap.narrow { width: min(820px, 100% - 2 * var(--gutter)); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 50; padding: 10px 16px;
+  background: var(--mint); color: var(--mint-ink); border-radius: var(--r-control); font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+.muted { color: var(--text-2); }
+.eyebrow {
+  margin: 0 0 1.1rem; color: var(--mint);
+  font: 500 0.8rem/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.footnote, .note { color: var(--text-3); font-size: 0.875rem; line-height: 1.5; }
+.mark { padding-inline: 0.1em; text-decoration-thickness: 1px; }
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
+  font: 600 1rem/1 var(--sans); text-decoration: none; white-space: nowrap;
+  transition: transform 0.4s var(--ease), background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--mint); color: var(--mint-ink); }
+.btn-primary:hover { background: #5ce9b5; color: var(--mint-ink); }
+.btn-ghost { color: var(--text); border: 1px solid rgb(255 255 255 / 0.22); background: rgb(11 14 15 / 0.35); }
+.btn-ghost:hover { color: var(--text); border-color: var(--mint); }
+.btn-sm { min-height: 40px; padding: 0 1.1rem; font-size: 0.94rem; }
+
+/* ---------------------------------------------------------------- header */
+
+.site-header { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--header-h); }
+/* the bar is its own layer that only fades in, so scrolling never animates a colour; no backdrop blur: over the moving
+   scene it would be redrawn every frame, and its first use stalls a frame */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.4s; will-change: opacity;
+  background: rgb(11 14 15 / 0.9); border-bottom: 1px solid var(--hair);
+}
+.site-header.scrolled::before { opacity: 1; }
+.header-row { height: 100%; display: flex; align-items: center; gap: clamp(12px, 3vw, 40px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
+.brand img { border-radius: 7px; }
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: clamp(14px, 2.6vw, 34px); list-style: none; }
+.nav a { color: var(--text-2); text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: var(--text); }
+
+/* ---------------------------------------------------------------- film: shared pieces */
+
+.film { position: relative; background: var(--page); isolation: isolate; }
+.film-visual { display: none; }
+.haze {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 55% at 72% 38%, rgb(46 62 60 / 0.9), rgb(30 43 42 / 0.45) 45%, rgb(11 14 15 / 0) 75%),
+    var(--page);
+}
+.haze::after { /* fine grain against banding in the dark gradient; an inline image, no request */
+  content: ""; position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* layers keep the anchors of tools/art/out/v2/web/manifest.json: percent of a 16:9 stage */
+.L { position: absolute; display: block; max-width: none; }
+.L-line { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.L-line path { fill: none; stroke: var(--mint); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; opacity: 0.85; }
+.L-ribbon { left: 0; top: 11.48%; width: 100%; height: 69.12%; }
+.L-card2 { left: 20.7%; top: 62.36%; width: 24.95%; height: 31.2%; }
+.L-card3 { left: 50.34%; top: 9.96%; width: 19.85%; height: 25.09%; }
+.L-lens { left: 64.87%; top: 24.49%; width: 26.1%; height: 42.77%; }
+.L-streaks-far { left: 0; top: 0; width: 71.43%; height: 100%; }
+.L-streaks-near { left: 0; top: 0; width: 72.94%; height: 96.43%; }
+.L-window-back, .L-window-threads, .L-window-front { left: 29.76%; top: 20.88%; width: 44.59%; height: 54.72%; }
+.L-inside { inset: 0; clip-path: polygon(36.25% 67.48%, 69.42% 65.46%, 69.47% 30.52%, 36.22% 28.96%); }
+.L-inside img { position: absolute; left: 27%; top: 33%; width: 46%; height: auto; }
+.L-cloud { left: 69%; top: 15%; width: 6.5%; height: auto; overflow: visible; }
+.L-cloud path { fill: none; stroke: var(--text-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.L-cloud .slash { stroke: var(--mint); stroke-width: 3.5; }
+
+/* ---------------------------------------------------------------- film: static column (no JS, reduced motion, phones) */
+
+.screen { position: relative; padding: clamp(96px, 16vh, 160px) 0 clamp(40px, 8vh, 80px); overflow-x: clip; }
+.screen + .screen { padding-top: clamp(48px, 10vh, 96px); }
+.screen-text { width: min(1200px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.screen-text > * { max-width: 40rem; }
+.screen h1 { font-size: clamp(2.6rem, 1.3rem + 4.6vw, 5.6rem); margin-bottom: 1.6rem; }
+.screen h1 em, .screen h2 em { color: var(--text-2); }
+.screen h2 { font-size: clamp(2.2rem, 1.2rem + 3.2vw, 4.2rem); margin-bottom: 1.4rem; }
+.lead { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem); color: var(--text-2); max-width: 36rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 2rem 0 1.6rem; }
+.dl-note { max-width: 40rem; margin: -0.6rem 0 1.2rem; color: var(--text-3); font-size: 0.875rem; line-height: 1.5; }
+.dl-note a { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; color: var(--text-3); font-size: 0.875rem; }
+.facts li { position: relative; }
+.facts li:not(:last-child)::after { content: ""; position: absolute; right: -12px; top: 50%; width: 3px; height: 3px; border-radius: 50%; background: var(--text-3); }
+.scroll-hint { display: none; }
+
+.screen-art { position: relative; margin: clamp(24px, 5vh, 48px) auto 0; width: 100%; aspect-ratio: 16 / 9; }
+.screen-art .L { width: auto; }
+.screen-art .L-ribbon, .screen-art .L-streaks-far { width: 100%; }
+.screen-art .L-window-back, .screen-art .L-window-threads, .screen-art .L-window-front { width: 44.59%; }
+.screen-art .L-streaks-far { width: 71.43%; }
+.screen-art .L-lens { width: 26.1%; }
+.art-ribbon { aspect-ratio: auto; height: auto; }
+/* the ribbon of the first screen lives in the text column: full width under the facts, on phones right under the buttons */
+.s1 .screen-text { display: flex; flex-direction: column; }
+.s1 .screen-text > .art-ribbon { max-width: none; width: 100vw; margin: clamp(24px, 5vh, 48px) 0 0 calc(50% - 50vw); }
+.art-ribbon .L-ribbon { position: relative; top: 0; height: auto; }
+.art-window { width: min(1400px, 140%); margin-left: max(-20%, -200px); }
+
+.transcript { margin: 1.8rem 0 1.4rem; padding: 1.25rem 1.4rem; border: 1px solid var(--hair); border-radius: var(--r-panel); background: rgb(20 24 25 / 0.88); }
+.transcript figcaption { color: var(--text-2); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.9rem; }
+.transcript ol { list-style: none; display: grid; gap: 0.6rem; }
+.transcript li { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: baseline; font-size: 1.06rem; }
+.transcript time { font: 400 0.82rem/1 var(--mono); color: var(--mint); letter-spacing: 0.02em; }
+
+.stats { display: grid; gap: 1.6rem; margin: 2rem 0 1.4rem; }
+.stats dt { font: 500 clamp(3rem, 2rem + 4vw, 5.4rem)/0.95 var(--serif); letter-spacing: -0.02em; color: var(--text); font-variant-numeric: lining-nums; }
+.stats dd { margin: 0.35rem 0 0; color: var(--text-2); max-width: 26rem; }
+
+/* ---------------------------------------------------------------- film: pinned (html.film-live, set by site.js) */
+
+.film-live .film { height: 800vh; } /* 700 screens of scrolling for five scenes */
+.film-live .film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.film-live .film-visual { display: block; position: absolute; inset: 0; }
+.film-live .shader { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease); }
+.film-live .shader.on { opacity: 1; }
+.film-live .shader canvas { width: 100% !important; height: 100% !important; }
+.film-live .stage-box {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
+  transform: translate(-50%, -50%) translate(var(--mx, 0px), var(--my, 0px));
+}
+.film-live .film-visual .L { opacity: 0; will-change: transform, opacity; }
+/* the wipes draw the line and then the glass along it with transforms only: the outer box moves, its inner box
+   moves back by the same amount, so the picture stays put and only the soft edge of the outer box travels.
+   The boxes are 116% of the stage: the soft 16% sits off screen when a wipe is complete */
+.film-live .L-wipe { position: absolute; top: 0; height: 100%; width: 116%; left: 0; will-change: transform; }
+.film-live .L-wipe.wipe-hide { left: -16%; }
+.film-live .wipe-in { position: absolute; top: 0; height: 100%; width: 86.207%; left: 0; will-change: transform; }
+.film-live .wipe-hide > .wipe-in { left: 13.793%; }
+.film-live .wipe-show { -webkit-mask-image: linear-gradient(90deg, #000 86.207%, transparent); mask-image: linear-gradient(90deg, #000 86.207%, transparent); }
+.film-live .wipe-hide { -webkit-mask-image: linear-gradient(90deg, transparent, #000 13.793%); mask-image: linear-gradient(90deg, transparent, #000 13.793%); }
+/* the quiet left end of the line and the ribbon fades into the dark under the text column; the mask stays with
+   the stage, so the ribbon leaves it when it moves into the window */
+.film-live .wipe-text {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 24%, #000 46%);
+  mask-image: linear-gradient(90deg, transparent 0, transparent 24%, #000 46%);
+}
+/* the ribbon's right end fades in its own box: when it shrinks into the window the cut edge of the picture never shows */
+.film-live .film-visual .L-ribbon {
+  transform-origin: 0 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent); mask-image: linear-gradient(90deg, #000 93%, transparent);
+}
+/* dust in the air: two loose grids of soft dots drifting slowly, moved by transform only */
+.film-live .dust { position: absolute; inset: -12%; pointer-events: none; opacity: 0.5; }
+.film-live .dust::before, .film-live .dust::after {
+  content: ""; position: absolute; inset: 0; will-change: transform;
+  background-image: radial-gradient(circle, rgb(220 255 240 / 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgb(220 255 240 / 0.3) 0 1px, transparent 1.4px);
+  background-size: 337px 293px, 211px 263px; background-position: 0 0, 97px 131px;
+  animation: dust 70s linear infinite alternate;
+}
+.film-live .dust::after { background-size: 419px 383px, 277px 331px; background-position: 53px 211px, 181px 17px; opacity: 0.6; animation-duration: 110s; animation-direction: alternate-reverse; }
+@keyframes dust { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-6%, -4%, 0); } }
+.film-live .L-ribbon canvas, .film-live .L-ribbon img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-live .ribbon-still { opacity: 0; } /* only a source for the canvas */
+
+.film-live .screens { position: absolute; inset: 0; pointer-events: none; } /* only the visible text takes the pointer; the rest reaches the liquid ribbon */
+.film-live .screen {
+  position: absolute; inset: 0; padding: calc(var(--header-h) + 20px) 0 20px; display: flex; align-items: safe center;
+  opacity: 0; pointer-events: none;
+}
+/* words of headings move line by line (site.js groups them) */
+.film-live .screen .w { display: inline-block; }
+.film-live .screen.active .screen-text > * { pointer-events: auto; }
+/* only the liquid ribbon listens to the pointer; every other layer lets it through */
+.film-live .film-visual, .film-live .film-visual * { pointer-events: none; }
+.film-live .film-visual .liquid { pointer-events: auto; }
+.art-ribbon .liquid { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.art-ribbon img, .art-ribbon .liquid { transition: opacity 0.6s ease; } /* the liquid takes over softly */
+.art-ribbon.liquid-on .liquid { opacity: 1; }
+.art-ribbon.liquid-on img { opacity: 0; }
+.film-live .screen-art { display: none; }
+.film-live .screen-text > * { max-width: 34rem; }
+.film-live .s1 .screen-text > * { max-width: 40rem; }
+.film-live .s1 .facts { max-width: 48rem; }
+.film-live .s5 .screen-text { text-align: left; }
+.film-live .s5 .screen-text > * { max-width: 62rem; }
+.film-live .s5 .screen-text { display: grid; justify-items: center; }
+.film-live .s5 h2 { text-align: center; }
+/* in the pinned scene the glass cards move to the free corners around the text and the ribbon */
+.film-live .film-visual .L-card3 { left: 80%; top: 10%; width: 14%; height: auto; } /* below the header */
+.film-live .film-visual .L-card2 { left: 74%; top: 74%; width: 22%; height: auto; }
+.film-live .film-visual .L-window-back, .film-live .film-visual .L-window-threads,
+.film-live .film-visual .L-window-front { left: 45%; }
+.film-live .film-visual .L-inside { /* the ribbon seen through the opening: the window's box, clipped to the glass */
+  left: 45%; top: 20.88%; width: 44.59%; height: 54.72%;
+  clip-path: polygon(14.56% 85.16%, 88.94% 81.47%, 89.06% 17.62%, 14.49% 14.77%);
+}
+.film-live .film-visual .L-inside img { left: -6.19%; top: 22.15%; width: 103.16%; } /* exactly where the big ribbon lands */
+.film-live .film-visual .L-cloud { left: 76.5%; top: 11%; } /* above the frame, inside its width */
+/* scene 4: a narrower column; under it the streaks stay only as faint ghosts and light up fully to its right,
+   and the small text is near-white, so every line keeps AA contrast. The mask is in the layer's own width:
+   66% of it is about 47% of the stage */
+.film-live .s4 .screen-text > * { max-width: 26rem; }
+.film-live .s4 .stats dd, .film-live .s4 .footnote { color: #e4e4e7; }
+.film-live .film-visual .L-streaks-far, .film-live .film-visual .L-streaks-near {
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0, rgb(0 0 0 / 0.12) 66%, #000 86%);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0, rgb(0 0 0 / 0.12) 66%, #000 86%);
+}
+/* scene 3: no line of text may reach the glass. The window starts at 45% of the 16:9 stage that covers the
+   viewport, so its left edge is 50vw - 0.05 * stage width; the text column stops 32px before it
+   (24px plus room for a classic scrollbar, which shifts the stage a little) */
+.film-live .s3 .screen-text > * {
+  max-width: min(34rem, calc(50vw - 0.05 * max(100vw, 177.78vh) - 32px - (100vw - min(1200px, 100vw - 2 * var(--gutter))) / 2));
+}
+.film-live .scroll-hint {
+  display: block; position: absolute; right: var(--gutter); bottom: 28px; margin: 0;
+  color: var(--text-3); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.film-live .scroll-hint::after { content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0; background: linear-gradient(var(--text-3), transparent); animation: hint 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.film-live .scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgb(11 14 15 / 0.82) 0%, rgb(11 14 15 / 0.55) 32%, rgb(11 14 15 / 0) 58%);
+}
+/* the first screen has more text over the ribbon's quiet tail: a deeper shade that ends just past the text column
+   (its right edge is the column's left edge plus the 40rem of the heading), it fades out with that text */
+.film-live .scrim-hero {
+  --col-right: calc((100vw - min(1200px, 100vw - 2 * var(--gutter))) / 2 + 40rem);
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgb(11 14 15 / 0.86) 0, rgb(11 14 15 / 0.86) calc(var(--col-right) - 120px), rgb(11 14 15 / 0) calc(var(--col-right) + 160px));
+}
+.transcript li { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.film-live .transcript li { opacity: 0; transform: translateY(8px); }
+.film-live .transcript li.on { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- readable page */
+
+.block { padding: clamp(72px, 12vh, 140px) 0; border-top: 1px solid var(--hair); }
+.block-head { margin-bottom: clamp(28px, 5vh, 56px); max-width: 44rem; }
+.block-head h2, .block h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); margin-bottom: 1rem; }
+.block-head p:not(.eyebrow) { color: var(--text-2); }
+.two-col { display: grid; gap: clamp(32px, 6vw, 96px); }
+
+.features { list-style: none; counter-reset: f; display: grid; border-top: 1px solid var(--hair); }
+.features li { counter-increment: f; display: grid; gap: 0.4rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--hair); }
+.features li::before { content: counter(f, decimal-leading-zero); font: 400 0.82rem/1.8 var(--mono); color: var(--mint); }
+.features p { color: var(--text-2); margin: 0; }
+
+.steps { list-style: none; counter-reset: s; display: grid; gap: 16px; }
+.steps li { counter-increment: s; padding: 1.5rem; border: 1px solid var(--hair); border-radius: var(--r-panel); background: var(--panel); }
+.steps li::before { content: counter(s); display: block; font: 500 2.4rem/1 var(--serif); color: var(--mint); margin-bottom: 0.8rem; font-variant-numeric: lining-nums; }
+.steps p { color: var(--text-2); margin: 0.4rem 0 0; }
+.app-shot { margin: clamp(32px, 6vh, 64px) 0 0; }
+.app-shot img { width: min(1040px, 100%); height: auto; border-radius: 14px; border: 1px solid var(--hair); box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+.app-shot figcaption { color: var(--text-3); font-size: 0.875rem; margin-top: 0.9rem; }
+
+.panel { border: 1px solid var(--hair); border-radius: var(--r-panel); background: var(--panel); padding: clamp(20px, 3vw, 36px); }
+.models { list-style: none; display: grid; border-top: 1px solid var(--hair); align-self: start; }
+.models li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--hair); }
+.models .size { font: 400 0.85rem/1.6 var(--mono); color: var(--text-3); }
+.models p { grid-column: 1 / -1; margin: 0; color: var(--text-2); font-size: 0.95rem; }
+
+#privacy h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+#privacy p:not(.eyebrow) { color: var(--text-2); }
+
+.reqs { display: grid; gap: 0; border-top: 1px solid var(--hair); margin: 0 0 1rem; }
+.reqs div { display: grid; gap: 0.2rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--hair); }
+.reqs dt { color: var(--text-3); font-size: 0.9rem; }
+.reqs dd { margin: 0; }
+
+.faq details { border-bottom: 1px solid var(--hair); }
+.faq details:first-child { border-top: 1px solid var(--hair); }
+.faq summary { cursor: pointer; list-style: none; padding: 1.15rem 2.2rem 1.15rem 0; position: relative; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); color: var(--mint); font: 300 1.5rem/1 var(--sans); transition: transform 0.3s var(--ease); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: var(--text-2); padding: 0 2rem 1.2rem 0; margin: 0; }
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer { border-top: 1px solid var(--hair); padding: 56px 0 40px; color: var(--text-2); font-size: 0.95rem; }
+.footer-grid { display: grid; gap: 28px; }
+.footer-title { font: 500 0.8rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.7rem; }
+.site-footer ul { list-style: none; display: grid; gap: 0.3rem; }
+.site-footer .brand { margin-bottom: 0.8rem; }
+.credits { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--text-3); font-size: 0.8125rem; }
+.credits p { margin: 0 0 0.4rem; }
+
+/* ---------------------------------------------------------------- legal pages */
+
+.legal-main { padding: calc(var(--header-h) + 48px) 0 96px; }
+.back-link { display: inline-block; margin-bottom: 2rem; color: var(--text-2); text-decoration: none; }
+.back-link:hover { color: var(--text); }
+.prose { max-width: 46rem; }
+.prose h1 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.6rem); margin-bottom: 0.8rem; }
+.prose h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin: 2.4rem 0 0.9rem; }
+.prose p, .prose li { color: var(--text-2); }
+.prose ul { padding-left: 1.3rem; margin: 0 0 1em; display: grid; gap: 0.35rem; }
+.prose .edition { color: var(--text-3); }
+.prose ol { padding-left: 1.4rem; margin: 0 0 1em; display: grid; gap: 0.5rem; }
+.prose h3 { font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
+.cta-box { margin: 2.4rem 0 0; padding: 1.4rem 1.5rem; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 16px; }
+.cta-box p { margin: 0 0 0.9rem; }
+.cta-box p:last-child { margin-bottom: 0; }
+
+
+/* ---------------------------------------------------------------- wider screens */
+
+@media (min-width: 720px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .features li { grid-template-columns: 4rem minmax(0, 18rem) minmax(0, 1fr); align-items: baseline; }
+  .reqs div { grid-template-columns: 14rem 1fr; }
+  .footer-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+@media (min-width: 960px) {
+  .two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+@media (max-width: 719px) {
+  .nav-wide { display: none; }
+  .facts { flex-direction: column; gap: 4px; }
+  .facts li::after { display: none; }
+  .s1 .screen-text > .art-ribbon { order: 1; width: 190vw; margin: 0 0 12px calc(50% - 50vw - 83vw); }
+  .s1 .facts { order: 2; }
+  .art-speed { width: 150%; margin-left: -20%; }
+}
+@media (max-width: 400px) {
+  .brand span { display: none; }
+  .header-row { gap: 10px; }
+  .nav ul { gap: 14px; }
+}
+
+/* ---------------------------------------------------------------- column mode: blocks appear as they enter the screen
+   (site.js adds .reveal-ready only when the film is not pinned; without JS everything is simply visible) */
+.reveal-ready .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
+.reveal-ready .rv.in { opacity: 1; transform: none; }
+@media print { .reveal-ready .rv { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- reduced motion: everything still and readable */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-ready .rv { transform: none; transition: opacity 0.4s ease !important; } /* appear without moving */
+}
+
+.download-card {
+  display: grid;
+  justify-items: start;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+  width: min(34rem, 100%);
+  background: rgb(20 24 25 / 0.78);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-panel);
+}
+.download-card ul { list-style: none; display: grid; gap: 0.45rem; color: var(--text-2); }
+.download-card li::before { content: "— "; color: var(--mint); }
+.article-footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; }
+.site-header .language { flex-shrink: 0; }

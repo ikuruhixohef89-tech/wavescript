@@ -3,64 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free audio and video transcription for Windows · WaveScript</title>
-  <meta name="description" content="Turn audio and video into text and subtitles on your Windows PC. Free to download, with no activation key or recording time limit.">
+  <title>WaveScript · Free audio and video transcription for Windows</title>
+  <meta name="description" content="Turn audio and video recordings into text and subtitles on your Windows PC. All features are free.">
   <link rel="canonical" href="https://wavescript.vinceandbyte.fun/en/">
-  <link rel="alternate" hreflang="en" href="https://wavescript.vinceandbyte.fun/en/">
   <link rel="alternate" hreflang="ru" href="https://wavescript.vinceandbyte.fun/">
-  <link rel="icon" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="alternate" hreflang="en" href="https://wavescript.vinceandbyte.fun/en/">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0e0f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WaveScript">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="WaveScript · Free audio and video transcription for Windows">
+  <meta property="og:description" content="Turn audio and video recordings into text and subtitles on your Windows PC. All features are free.">
+  <meta property="og:url" content="https://wavescript.vinceandbyte.fun/en/">
+  <meta property="og:image" content="https://wavescript.vinceandbyte.fun/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A dark glass sound wave with a mint-green edge">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../assets/icon-120.png" sizes="120x120">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/landing-v2.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WaveScript", "url": "https://wavescript.vinceandbyte.fun/en/", "description": "Turn audio and video recordings into text and subtitles on your Windows PC. All features are free.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "en", "downloadUrl": "https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe", "image": "https://wavescript.vinceandbyte.fun/assets/img/og.jpg", "isAccessibleForFree": true}</script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="../assets/landing-v2.js" defer></script>
+  <script>
+    // «Installation help» ведёт к вопросу про окно Windows: раскрываем его сами, иначе человек видит закрытый список.
+    (function () {
+      function open() { var d = document.getElementById("smartscreen"); if (d && d.tagName === "DETAILS") d.open = true; }
+      document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#smartscreen"]'); if (a) open(); });
+      if (location.hash === "#smartscreen") open();
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="../en/"><img src="../assets/icon.png" alt="" width="34" height="34">WaveScript</a>
-    <nav aria-label="Navigation">
-      <a href="../en/#features">Features</a>
-      <a href="../en/#install">Installation</a>
-      <a href="../en/#guides">Guides</a>
-    </nav>
-    <a class="language" hreflang="ru" lang="ru" href="../">RU</a>
-  </header>
-  <main class="wrap" id="main">
-    <section class="hero">
-      <div>
-        <h1>Turn recordings into<br>text and subtitles</h1>
-        <p>Free transcription for Windows 10 and 11. Process lectures, interviews, calls, and videos on your own PC.</p>
-        <a class="primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download for Windows</a>
-        <a class="secondary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest">Release page</a>
-      </div>
-      <img src="../assets/ribbon.webp" alt="" width="960" height="540">
-    </section>
-    <section id="features">
-      <h2>What WaveScript can do</h2>
-      <div class="features">
-        <div><h3>Local processing</h3><p>Once the model is downloaded, transcription works offline. Audio, video, and transcripts stay on your PC.</p></div>
-        <div><h3>Long recordings and file queues</h3><p>Add multiple files or a recording of any length. Save results together or export them individually.</p></div>
-        <div><h3>Text and subtitles</h3><p>Copy the result or export TXT, DOCX, SRT, VTT, or JSON. Select the audio track when a video has several.</p></div>
-        <div><h3>Russian and other languages</h3><p>GigaAM handles Russian speech on the CPU. Whisper supports other languages, and Whisper Medium can translate speech into English.</p></div>
-      </div>
-    </section>
-    <section id="install">
-      <h2>Installation and requirements</h2>
-      <ol>
-        <li>Download <code>WaveScript_Setup.exe</code> and run it on 64-bit Windows 10 or 11.</li>
-        <li>Open a file or choose “Try a sample”. WaveScript downloads the selected recognition model the first time you use it. The size varies by model.</li>
-        <li>Review the result, choose an export format, and save it.</li>
-      </ol>
-      <p>Supported formats include MP3, WAV, M4A, FLAC, OGG, MP4, and MKV. A compatible NVIDIA GPU can speed up Whisper. Its extra libraries are a separate download offered in the app.</p>
-      <details id="smartscreen"><summary>Why does Windows warn about the installer?</summary><p>The installer does not have a publisher Authenticode signature. Compare the downloaded file's SHA-256 with the checksum in the release notes.</p><img class="help-image" src="../smartscreen.png" loading="lazy" alt="Windows SmartScreen dialog"></details>
-      <details id="accuracy"><summary>How can I improve transcription accuracy?</summary><p>Clear speech and low background noise help. For difficult recordings, try a larger Whisper model or GigaAM for Russian. Use the Whisper glossary for names and specialist terms. Review the transcript and subtitles before sharing.</p></details>
-    </section>
-    <section id="guides"><h2>Guides</h2><ul class="links"><li><a href="offline-transcription/">Transcribe recordings offline</a></li><li><a href="voice-messages/">Transcribe voice messages</a></li><li><a href="video-subtitles/">Make subtitles for a video</a></li><li><a href="lectures/">Transcribe a lecture</a></li><li><a href="how-transcription-works/">How transcription works</a></li><li><a href="changelog/">Version history</a></li></ul></section>
-    <section id="support"><h2>Support</h2><p>Use “Report a problem” in the app to prepare an email with diagnostics. For questions about previous purchases, <a href="mailto:ikuruhixohef89@gmail.com">contact support</a>.</p></section>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  </main>
-  <footer class="wrap footer">
-    <a href="https://github.com/ikuruhixohef89-tech/wavescript">GitHub</a>
-    <a href="https://github.com/ikuruhixohef89-tech/wavescript/releases">Releases</a>
-    <a href="../en/privacy/">Privacy</a>
-    <a href="mailto:ikuruhixohef89@gmail.com">Support</a>
-  </footer>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="WaveScript home">
+      <img src="../assets/icon.png" alt="" width="28" height="28">
+      <span>WaveScript</span>
+    </a>
+    <nav class="nav" aria-label="Page navigation">
+      <ul>
+        <li class="nav-wide"><a href="#features">Features</a></li>
+        <li class="nav-wide"><a href="#guides">Guides</a></li>
+        <li class="nav-wide"><a href="#faq">FAQ</a></li>
+        <li><a href="../" lang="ru" hreflang="ru" aria-label="Русский">RU</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Кино: пять экранов. Без JS и при «уменьшить анимацию» это обычные блоки друг под другом;
+       с JS на широком экране сцена закрепляется и экраны сменяют друг друга при прокрутке. -->
+  <section class="film" id="film" aria-label="WaveScript at a glance">
+    <div class="film-stage">
+      <div class="film-visual" aria-hidden="true">
+        <div class="haze"></div>
+        <div class="shader" id="shader"></div>
+        <div class="dust"></div>
+        <div class="stage-box">
+          <!-- the line draws itself, then the glass ribbon is drawn along it: one moving edge, line ahead, glass behind -->
+          <div class="L-wipe wipe-show L-wipe-line"><div class="wipe-in"><div class="L-wipe wipe-hide L-wipe-unline"><div class="wipe-in wipe-text">
+            <svg class="L L-line" viewBox="0 0 1920 1080" preserveAspectRatio="none" focusable="false">
+            <path pathLength="1" d="M-219.9,679.5C-218.3,679.4 -213.4,679.1 -210.1,678.9C-206.8,678.7 -203.6,678.6 -200.3,678.4C-197.0,678.2 -193.8,678.0 -190.5,677.9C-187.2,677.8 -183.9,677.6 -180.6,677.5C-177.3,677.4 -174.1,677.2 -170.8,677.1C-167.5,677.0 -164.3,676.8 -161.0,676.7C-157.7,676.6 -154.4,676.5 -151.1,676.4C-147.8,676.3 -144.6,676.2 -141.3,676.1C-138.0,676.0 -134.8,675.9 -131.5,675.8C-128.2,675.7 -124.9,675.7 -121.6,675.6C-118.3,675.5 -115.1,675.4 -111.8,675.3C-108.5,675.2 -105.3,675.2 -102.0,675.1C-98.7,675.0 -95.5,674.9 -92.2,674.8C-88.9,674.7 -85.6,674.7 -82.3,674.6C-79.0,674.5 -75.8,674.5 -72.5,674.4C-69.2,674.3 -66.0,674.2 -62.7,674.1C-59.4,674.0 -56.1,674.0 -52.8,673.9C-49.5,673.8 -46.3,673.8 -43.0,673.7C-39.7,673.6 -36.5,673.5 -33.2,673.5C-29.9,673.5 -26.6,673.4 -23.3,673.4C-20.0,673.4 -16.8,673.3 -13.5,673.3C-10.2,673.3 -7.0,673.2 -3.7,673.2C-0.4,673.2 2.9,673.1 6.2,673.1C9.5,673.1 12.7,673.1 16.0,673.1C19.3,673.1 22.5,673.1 25.8,673.1C29.1,673.1 32.4,673.1 35.7,673.1C39.0,673.1 42.2,673.2 45.5,673.2C48.8,673.2 52.0,673.3 55.3,673.3C58.6,673.3 61.9,673.4 65.2,673.4C68.5,673.4 71.7,673.5 75.0,673.5C78.3,673.5 81.5,673.6 84.8,673.6C88.1,673.6 91.4,673.7 94.7,673.7C98.0,673.7 101.2,673.8 104.5,673.8C107.8,673.8 111.0,673.9 114.3,673.9C117.6,673.9 120.9,673.9 124.2,673.9C127.5,673.9 130.7,673.9 134.0,673.9C137.3,673.9 140.5,673.9 143.8,673.9C147.1,673.9 150.4,673.8 153.7,673.8C157.0,673.8 160.2,673.7 163.5,673.6C166.8,673.5 170.0,673.5 173.3,673.4C176.6,673.3 179.9,673.3 183.2,673.2C186.5,673.1 189.7,673.0 193.0,672.9C196.3,672.8 199.5,672.8 202.8,672.7C206.1,672.6 209.4,672.4 212.7,672.3C216.0,672.2 219.2,672.1 222.5,672.0C225.8,671.9 229.0,671.8 232.3,671.7C235.6,671.6 238.9,671.5 242.2,671.4C245.5,671.3 248.7,671.2 252.0,671.1C255.3,671.0 258.6,670.9 261.9,670.8C265.2,670.7 268.4,670.7 271.7,670.6C275.0,670.5 278.3,670.5 281.6,670.4C284.9,670.3 288.1,670.3 291.4,670.3C294.7,670.3 298.0,670.3 301.3,670.3C304.6,670.3 307.8,670.3 311.1,670.3C314.4,670.3 317.7,670.3 321.0,670.4C324.3,670.5 327.5,670.6 330.8,670.7C334.1,670.8 337.4,670.9 340.7,671.0C344.0,671.1 347.3,671.2 350.6,671.4C353.9,671.5 357.1,671.7 360.4,671.9C363.7,672.1 367.0,672.3 370.3,672.5C373.6,672.7 376.9,673.0 380.2,673.2C383.5,673.5 386.7,673.8 390.0,674.0C393.3,674.2 396.6,674.5 399.9,674.7C403.2,675.0 406.5,675.2 409.8,675.5C413.1,675.8 416.3,676.0 419.6,676.2C422.9,676.4 426.2,676.7 429.5,676.9C432.8,677.1 436.1,677.2 439.4,677.4C442.7,677.6 445.9,677.8 449.2,677.9C452.5,678.0 455.8,678.1 459.1,678.2C462.4,678.3 465.7,678.3 469.0,678.3C472.3,678.3 475.5,678.3 478.8,678.2C482.1,678.1 485.4,678.0 488.7,677.9C492.0,677.8 495.3,677.7 498.6,677.5C501.9,677.3 505.1,677.0 508.4,676.8C511.7,676.5 515.0,676.3 518.3,676.0C521.6,675.7 524.8,675.4 528.1,675.0C531.4,674.6 534.7,674.3 538.0,673.9C541.3,673.5 544.5,673.0 547.8,672.6C551.1,672.2 554.4,671.7 557.7,671.2C561.0,670.7 564.2,670.2 567.5,669.7C570.8,669.2 574.0,668.6 577.3,668.0C580.6,667.4 583.9,666.9 587.2,666.3C590.5,665.7 593.7,665.0 597.0,664.4C600.3,663.8 603.5,663.1 606.8,662.4C610.1,661.7 613.4,660.9 616.7,660.1C620.0,659.3 623.2,658.6 626.5,657.7C629.8,656.8 633.0,655.9 636.3,654.9C639.6,653.9 642.8,653.0 646.1,651.9C649.4,650.8 652.6,649.7 655.9,648.5C659.2,647.3 662.4,646.1 665.7,644.8C669.0,643.5 672.3,642.1 675.6,640.7C678.9,639.3 682.1,637.8 685.4,636.2C688.7,634.6 691.9,633.0 695.2,631.3C698.5,629.6 701.7,628.0 705.0,626.2C708.3,624.5 711.5,622.6 714.8,620.8C718.1,619.0 721.3,617.1 724.6,615.3C727.9,613.5 731.1,611.6 734.4,609.8C737.7,608.0 740.9,606.2 744.2,604.5C747.5,602.8 750.8,601.0 754.0,599.4C757.2,597.8 760.5,596.2 763.7,594.8C767.0,593.4 770.2,592.0 773.5,590.8C776.8,589.6 780.0,588.5 783.3,587.6C786.6,586.7 789.8,585.9 793.1,585.3C796.4,584.7 799.6,584.3 802.9,584.1C806.2,583.9 809.4,583.8 812.7,584.0C816.0,584.2 819.3,584.6 822.6,585.2C825.9,585.8 829.1,586.6 832.4,587.6C835.7,588.6 838.9,589.8 842.2,591.2C845.5,592.6 848.7,594.3 852.0,596.1C855.3,597.9 858.5,599.9 861.8,602.0C865.1,604.1 868.3,606.4 871.6,608.8C874.9,611.2 878.1,613.8 881.4,616.5C884.7,619.2 887.9,622.0 891.2,624.8C894.5,627.6 897.7,630.5 901.0,633.4C904.3,636.3 907.6,639.3 910.9,642.3C914.2,645.2 917.4,648.2 920.7,651.1C924.0,654.0 927.2,656.9 930.5,659.7C933.8,662.5 937.0,665.3 940.3,667.9C943.6,670.5 946.9,673.1 950.2,675.5C953.5,677.9 956.7,680.3 960.0,682.5C963.3,684.7 966.5,686.8 969.8,688.8C973.1,690.8 976.4,692.5 979.7,694.2C983.0,695.9 986.2,697.4 989.5,698.8C992.8,700.2 996.1,701.6 999.4,702.7C1002.7,703.9 1005.9,704.8 1009.2,705.7C1012.5,706.6 1015.8,707.5 1019.1,708.2C1022.4,708.9 1025.6,709.5 1028.9,710.0C1032.2,710.5 1035.5,711.0 1038.8,711.4C1042.1,711.8 1045.3,712.1 1048.6,712.4C1051.9,712.7 1055.2,713.0 1058.5,713.2C1061.8,713.4 1065.1,713.6 1068.4,713.7C1071.7,713.9 1075.0,714.0 1078.3,714.1C1081.6,714.2 1084.8,714.3 1088.1,714.4C1091.4,714.5 1094.7,714.5 1098.0,714.5C1101.3,714.5 1104.5,714.6 1107.9,714.6C1111.3,714.6 1114.7,714.6 1118.3,714.5C1121.9,714.4 1125.6,714.3 1129.6,714.1C1133.6,713.9 1137.8,713.6 1142.4,713.2C1147.0,712.8 1152.0,712.3 1157.3,711.7C1162.6,711.1 1168.3,710.4 1174.5,709.4C1180.7,708.4 1187.2,707.4 1194.3,706.0C1201.4,704.6 1209.0,703.1 1217.1,701.2C1225.2,699.3 1233.7,697.2 1242.7,694.7C1251.7,692.2 1261.3,689.3 1271.2,686.0C1281.1,682.7 1291.6,679.0 1302.2,674.8C1312.8,670.6 1323.9,665.9 1335.1,660.6C1346.3,655.3 1357.9,649.5 1369.3,643.1C1380.7,636.7 1392.3,629.6 1403.5,622.0C1414.7,614.4 1426.0,606.1 1436.6,597.2C1447.2,588.3 1457.7,578.8 1467.2,568.8C1476.7,558.8 1485.7,548.1 1493.7,537.0C1501.7,525.9 1509.0,514.2 1515.0,502.3C1521.0,490.4 1526.1,478.1 1529.8,465.6C1533.5,453.2 1536.1,440.3 1537.3,427.6C1538.5,414.9 1538.6,402.0 1537.2,389.4C1535.8,376.8 1533.0,364.2 1529.0,352.1C1525.0,340.0 1519.7,328.1 1513.1,317.0C1506.5,305.9 1498.6,295.1 1489.6,285.5C1480.6,275.9 1470.3,266.8 1459.3,259.1C1448.2,251.5 1436.0,244.7 1423.3,239.6C1410.6,234.5 1396.9,230.7 1383.2,228.8C1369.5,226.9 1355.1,226.5 1341.2,228.2C1327.3,229.9 1313.1,233.4 1300.1,238.8C1287.1,244.2 1274.2,251.6 1263.1,260.5C1252.0,269.4 1241.7,280.4 1233.4,292.3C1225.1,304.2 1218.2,317.9 1213.5,331.9C1208.8,345.9 1205.9,361.3 1205.0,376.3C1204.1,391.3 1205.3,407.1 1208.2,422.1C1211.1,437.1 1216.1,452.1 1222.3,466.2C1228.5,480.3 1236.6,494.0 1245.6,506.5C1254.6,519.0 1265.2,530.8 1276.2,541.3C1287.2,551.8 1299.4,561.3 1311.8,569.7C1324.2,578.1 1337.4,585.4 1350.5,591.7C1363.6,598.0 1377.2,603.2 1390.5,607.6C1403.8,612.0 1417.4,615.3 1430.5,617.9C1443.6,620.5 1456.6,622.2 1469.2,623.4C1481.8,624.6 1494.1,625.0 1505.9,625.0C1517.7,625.0 1529.0,624.4 1539.8,623.5C1550.6,622.6 1561.0,621.2 1570.8,619.8C1580.6,618.3 1589.8,616.6 1598.5,614.8C1607.2,613.0 1615.3,611.0 1623.0,609.1C1630.7,607.2 1637.8,605.1 1644.4,603.3C1651.1,601.4 1657.2,599.6 1662.9,598.0C1668.6,596.4 1673.8,594.8 1678.8,593.5C1683.8,592.2 1688.3,591.0 1692.7,590.0C1697.1,589.0 1701.1,588.2 1705.1,587.6C1709.1,587.0 1712.8,586.5 1716.6,586.3C1720.4,586.1 1724.2,586.1 1727.9,586.2C1731.7,586.3 1735.4,586.6 1739.1,587.0C1742.8,587.4 1746.5,588.0 1750.3,588.7C1754.0,589.4 1757.8,590.3 1761.6,591.3C1765.3,592.2 1769.1,593.3 1772.8,594.4C1776.5,595.5 1780.3,596.8 1784.0,598.1C1787.7,599.4 1791.5,600.8 1795.2,602.1C1798.9,603.5 1802.7,604.8 1806.4,606.2C1810.1,607.6 1813.8,609.0 1817.5,610.4C1821.2,611.8 1825.0,613.2 1828.7,614.5C1832.4,615.8 1836.2,617.1 1839.9,618.4C1843.6,619.7 1847.3,620.9 1851.0,622.1C1854.7,623.3 1858.5,624.3 1862.2,625.4C1865.9,626.5 1869.6,627.5 1873.3,628.5C1877.0,629.5 1880.8,630.3 1884.5,631.2C1888.2,632.1 1891.9,633.0 1895.6,633.8C1899.3,634.6 1903.0,635.4 1906.7,636.2C1910.4,637.0 1914.2,637.8 1917.9,638.6C1921.6,639.4 1925.3,640.1 1929.0,640.9C1932.7,641.7 1936.4,642.5 1940.1,643.4C1943.8,644.3 1947.5,645.1 1951.2,646.1C1954.9,647.1 1958.5,648.1 1962.2,649.1C1965.9,650.1 1969.6,651.2 1973.3,652.3C1977.0,653.4 1980.7,654.7 1984.4,655.9C1988.1,657.1 1991.7,658.4 1995.4,659.7C1999.1,661.0 2002.7,662.4 2006.4,663.8C2010.1,665.2 2013.8,666.6 2017.5,668.0C2021.2,669.4 2024.8,670.8 2028.5,672.2C2032.2,673.6 2035.8,674.9 2039.5,676.2C2043.2,677.5 2046.8,678.8 2050.5,679.9C2054.2,681.0 2057.8,682.1 2061.5,683.0C2065.2,683.9 2068.8,684.8 2072.5,685.4C2076.2,686.0 2079.8,686.6 2083.5,686.9C2087.2,687.2 2090.8,687.3 2094.5,687.2C2098.2,687.1 2101.8,686.8 2105.5,686.3C2109.2,685.8 2112.8,685.0 2116.5,684.0C2120.2,683.0 2123.8,681.8 2127.5,680.3C2131.2,678.8 2134.8,677.0 2138.5,675.0C2142.2,673.0 2145.8,670.7 2149.5,668.2C2153.2,665.7 2156.8,663.0 2160.5,660.0C2164.2,657.0 2167.8,653.9 2171.5,650.5C2175.2,647.1 2178.9,643.5 2182.6,639.8C2186.3,636.1 2189.9,632.2 2193.6,628.2C2197.3,624.2 2200.9,619.9 2204.6,615.7C2208.3,611.5 2211.9,607.1 2215.6,602.8C2219.3,598.4 2223.0,594.0 2226.7,589.6C2230.4,585.2 2234.0,580.8 2237.7,576.4C2241.4,572.0 2245.0,567.7 2248.7,563.5C2252.4,559.3 2256.0,555.1 2259.7,551.1C2263.4,547.1 2267.0,543.1 2270.7,539.3C2274.4,535.5 2278.0,531.9 2281.7,528.4C2285.3,524.9 2288.9,521.6 2292.6,518.5C2296.2,515.4 2301.8,511.1 2303.6,509.6"/>
+            </svg>
+          </div></div></div></div>
+          <img class="L L-card3" src="../assets/img/card-3.webp" alt="" width="382" height="272" decoding="async" loading="lazy">
+          <div class="L-wipe wipe-show L-wipe-ribbon"><div class="wipe-in wipe-text">
+            <div class="L L-ribbon">
+              <canvas class="voice" width="1920" height="747"></canvas>
+              <img class="ribbon-still" src="../assets/img/ribbon.webp" alt="" width="1920" height="747" decoding="async">
+              <canvas class="liquid" hidden></canvas>
+            </div>
+          </div></div>
+          <img class="L L-card2" src="../assets/img/card-2.webp" alt="" width="360" height="254" decoding="async" loading="lazy">
+
+          <img class="L L-window-back" src="../assets/img/window-back.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+          <img class="L L-window-threads" src="../assets/img/window-threads.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+          <div class="L L-inside"><img src="../assets/img/ribbon-960.webp" alt="" width="960" height="374" decoding="async" loading="lazy"></div>
+          <img class="L L-window-front" src="../assets/img/window-front.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+          <svg class="L L-cloud" viewBox="0 0 120 80" focusable="false">
+            <path d="M34 66h50a22 22 0 0 0 2-44 30 30 0 0 0-57 8 18 18 0 0 0 5 36z" />
+            <path class="slash" d="M18 74 102 6" />
+          </svg>
+
+          <img class="L L-streaks-far" src="../assets/img/streaks-far.webp" alt="" width="1372" height="1080" decoding="async" loading="lazy">
+          <img class="L L-lens" src="../assets/img/lens.webp" alt="" width="502" height="463" decoding="async" loading="lazy">
+          <img class="L L-streaks-near" src="../assets/img/streaks-near.webp" alt="" width="1401" height="1042" decoding="async" loading="lazy">
+        </div>
+        <div class="scrim"></div>
+        <div class="scrim-hero"></div>
+      </div>
+
+      <div class="screens">
+
+        <article class="screen s1" id="silence" data-screen="0">
+          <div class="screen-text">
+            <p class="eyebrow">For Windows 10 and 11</p>
+            <h1>Audio and video transcription. <em>Right on your computer</em></h1>
+            <p class="lead">WaveScript turns lectures, interviews, podcasts, and calls into text and subtitles. Everything runs on your PC.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download free for Windows</a>
+              <a class="btn btn-ghost" href="#features">Features</a>
+            </div>
+            <p class="dl-note">Windows may ask you to confirm before running the installer. <a href="#smartscreen">Installation help</a></p>
+            <ul class="facts">
+              <li>Windows 10 and 11. Models download on first use.</li>
+              <li>No account required</li>
+              <li>All features are free, with no recording time limit</li>
+            </ul>
+            <figure class="screen-art art-ribbon" aria-hidden="true">
+              <img class="L L-ribbon" src="../assets/img/ribbon-960.webp" srcset="../assets/img/ribbon-960.webp 960w, ../assets/img/ribbon.webp 1920w" sizes="(max-width: 719px) 190vw, 100vw" alt="" width="960" height="374" decoding="async">
+            </figure>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">Scroll</p>
+        </article>
+
+        <article class="screen s2" id="voice" data-screen="1">
+          <div class="screen-text">
+            <p class="eyebrow">Speech to text</p>
+            <h2>Turn sound into words</h2>
+            <figure class="transcript">
+              <figcaption>Example transcript</figcaption>
+              <ol>
+                <li><time datetime="PT4S">00:00:04</time><span>Good afternoon. Today we’re going to talk about how memory works.</span></li>
+                <li><time datetime="PT9S">00:00:09</time><span>Let’s start with a simple question. Why do we forget?</span></li>
+                <li><time datetime="PT15S">00:00:15</time><span>The answer is shorter than you might think.</span></li>
+              </ol>
+            </figure>
+            <p class="note">Copy text with optional timestamps, or export to SRT, VTT, Word, and JSON.</p>
+          </div>
+        </article>
+
+        <article class="screen s3" id="here" data-screen="2">
+          <div class="screen-text">
+            <p class="eyebrow">On your device</p>
+            <h2>Recordings stay on your PC</h2>
+            <p>Transcription runs on your computer. Internet access is used to download the app, models, and updates.</p>
+          </div>
+          <figure class="screen-art art-window" aria-hidden="true">
+            <img class="L L-window-back" src="../assets/img/window-back.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+            <img class="L L-window-threads" src="../assets/img/window-threads.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+            <img class="L L-window-front" src="../assets/img/window-front.webp" alt="" width="857" height="592" decoding="async" loading="lazy">
+          </figure>
+        </article>
+
+        <article class="screen s4" id="speed" data-screen="3">
+          <div class="screen-text">
+            <p class="eyebrow">Speed</p>
+            <h2>Faster than real time</h2>
+            <dl class="stats">
+              <div>
+                <dt><span class="count" data-to="30" aria-hidden="true">up to&nbsp;~30×</span><span class="visually-hidden">up to roughly 30 times</span><a href="#speed-note" class="mark" aria-label="Benchmark note">*</a></dt>
+                <dd>real-time speed with compatible NVIDIA graphics</dd>
+              </div>
+              <div>
+                <dt><span class="count" data-to="10" aria-hidden="true">up to&nbsp;~10×</span><span class="visually-hidden">up to roughly 10 times</span><a href="#speed-note" class="mark" aria-label="Benchmark note">*</a></dt>
+                <dd>real-time speed for Russian speech on a CPU with GigaAM</dd>
+              </div>
+            </dl>
+            <p class="footnote" id="speed-note">*Benchmarks from one computer. Results vary with hardware and recordings.</p>
+          </div>
+          <figure class="screen-art art-speed" aria-hidden="true">
+            <img class="L L-streaks-far" src="../assets/img/streaks-far.webp" alt="" width="1372" height="1080" decoding="async" loading="lazy">
+            <img class="L L-lens" src="../assets/img/lens.webp" alt="" width="502" height="463" decoding="async" loading="lazy">
+          </figure>
+        </article>
+
+        <article class="screen s5" id="start" data-screen="4">
+          <div class="screen-text">
+            <h2>Download WaveScript</h2>
+            <div class="download-card">
+              <ul>
+                <li>Transcribe recordings of any length</li>
+                <li>Queue multiple files and save all results together</li>
+                <li>Export to TXT, SRT, VTT, DOCX, and JSON</li>
+              </ul>
+              <a class="btn btn-primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download free for Windows</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="block" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="block-head">
+        <p class="eyebrow">Features</p>
+        <h2 id="features-title">What WaveScript can do</h2>
+      </header>
+      <ol class="features">
+        <li>
+          <h3>Works offline after setup</h3>
+          <p>Recordings stay on your computer. Internet access is used to download the app, models, and updates.</p>
+        </li>
+        <li>
+          <h3>Audio and video formats</h3>
+          <p>MP3, WAV, M4A, OGG, FLAC, AAC, WMA, MP4, MKV, MOV, AVI, WebM, TS, and other formats. Drop a file into the window to start.</p>
+        </li>
+        <li>
+          <h3>Russian and other languages</h3>
+          <p>GigaAM supports Russian speech on a CPU. Whisper supports around 15 languages, including English, Ukrainian, Belarusian, Kazakh, German, French, Spanish, Italian, Polish, Turkish, Chinese, Japanese, and Korean. Whisper can detect the spoken language.</p>
+        </li>
+        <li>
+          <h3>Fast on CPU or GPU</h3>
+          <p>Compatible NVIDIA hardware can reach roughly 30× real-time speed. On a CPU, GigaAM can transcribe Russian speech at up to roughly 10× real-time speed. Results depend on your computer<a href="#speed-note-2" class="mark" aria-label="Benchmark note">*</a>.</p>
+        </li>
+        <li>
+          <h3>Text and subtitles</h3>
+          <p>Copy text or export TXT with optional timestamps, Word, or JSON. SRT and VTT captions are split into cues up to seven seconds long, with at most two lines of 42 characters each.</p>
+        </li>
+        <li>
+          <h3>Translate into English</h3>
+          <p>Whisper Medium can transcribe speech and translate it into English in one step.</p>
+        </li>
+      </ol>
+      <p class="footnote" id="speed-note-2">*Benchmarks from one computer. Results vary with hardware and recordings.</p>
+    </div>
+  </section>
+
+  <section id="how" class="block" aria-labelledby="how-title">
+    <div class="wrap" id="install">
+      <header class="block-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three steps</h2>
+      </header>
+      <ol class="steps">
+        <li><h3>Download and install</h3><p>The recognition model downloads the first time you use it.</p></li>
+        <li><h3>Drop in a file</h3><p>Choose the model and language. Queue several files, or select the audio track for a video.</p></li>
+        <li><h3>Get the transcript</h3><p>Copy the text, pick an export format, or save the entire queue at once.</p></li>
+      </ol>
+      <figure class="app-shot">
+        <img src="../assets/img/app-result-en-dark.png?v=2.4.0" width="1040" height="760" loading="lazy" decoding="async"
+             alt="WaveScript showing a transcript with save and copy controls">
+        <figcaption>A completed transcription in WaveScript.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="quality" class="block" aria-labelledby="quality-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Accuracy and models</p>
+        <h2 id="quality-title">How accurate is it?</h2>
+        <p>WaveScript runs open speech recognition models locally: GigaAM-v3 from Sber for Russian, and Whisper from OpenAI for other languages and translation.</p>
+        <p>Clear speech and a good microphone improve accuracy. Noise and overlapping voices can cause errors. Review the transcript and correct it as needed.</p>
+        <p>The installer downloads each model when you first use it and stores it on your computer.</p>
+      </div>
+      <ul class="models" aria-label="Recognition models">
+        <li><strong>GigaAM-v3</strong><span class="size">226&nbsp;MB</span><p>Fast Russian speech recognition on CPU</p></li>
+        <li><strong>Whisper Turbo</strong><span class="size">1543&nbsp;MB</span><p>Highest-quality multilingual option</p></li>
+        <li><strong>Whisper Medium</strong><span class="size">1457&nbsp;MB</span><p>Supports translation to English</p></li>
+        <li><strong>Whisper Small</strong><span class="size">461&nbsp;MB</span><p>Faster on lower-powered computers</p></li>
+        <li><strong>Whisper Base</strong><span class="size">139&nbsp;MB</span><p>Smallest download</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="privacy" class="block" aria-labelledby="privacy-title">
+    <div class="wrap narrow">
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-title">Your recordings stay on your computer</h2>
+      <p>WaveScript transcribes and saves files locally. If you choose “Report a problem”, the app prepares an email with diagnostics. See our <a href="privacy/">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <section id="requirements" class="block" aria-labelledby="req-title">
+    <div class="wrap">
+      <header class="block-head">
+        <p class="eyebrow">System requirements</p>
+        <h2 id="req-title">What you need</h2>
+      </header>
+      <dl class="reqs">
+        <div><dt>Operating system</dt><dd>64-bit Windows 10 or 11</dd></div>
+        <div><dt>Disk space</dt><dd>About 0.3&nbsp;GB for the app, plus 0.15–1.6&nbsp;GB for the selected model</dd></div>
+        <div><dt>Memory</dt><dd>At least 4&nbsp;GB. 8&nbsp;GB recommended for Turbo and Medium.</dd></div>
+        <div><dt>Graphics card</dt><dd>Optional NVIDIA graphics for faster transcription. Download about 1.3&nbsp;GB of extra libraries from the app.</dd></div>
+      </dl>
+      <p class="footnote">Microsoft Edge WebView2 is included with Windows 11. The installer adds it if needed.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="block" aria-labelledby="faq-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p>Have a question? Email <a href="mailto:ikuruhixohef89@gmail.com">ikuruhixohef89@gmail.com</a>.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does WaveScript upload recordings?</summary>
+          <p>WaveScript transcribes on your computer. Internet access is used to download the app, models, and updates.</p>
+        </details>
+        <details id="smartscreen">
+          <summary>Why does Windows warn about the installer?</summary>
+          <p>The installer has no publisher Authenticode signature, so Windows SmartScreen may show a warning. All versions are available on GitHub at <a href="https://github.com/ikuruhixohef89-tech/wavescript">github.com/ikuruhixohef89-tech/wavescript</a>. Compare the downloaded file with the SHA-256 checksum listed in the release notes.</p>
+        </details>
+        <details>
+          <summary>Do I need a graphics card?</summary>
+          <p>GigaAM recognises Russian speech on the CPU. Compatible NVIDIA cards make Whisper faster. On a CPU, Turbo and Medium may take roughly as long as the original recording. Try Small for faster multilingual recognition.</p>
+        </details>
+        <details>
+          <summary>Which languages are supported?</summary>
+          <p>Russian and around 14 other languages, including English, Ukrainian, Belarusian, Kazakh, German, French, Spanish, Italian, Polish, Turkish, Chinese, Japanese, and Korean. Whisper supports automatic detection and translation into English.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid" id="guides">
+    <div>
+      <p class="brand"><img src="../assets/icon.png" alt="" width="24" height="24"><span>WaveScript</span> <span class="muted">© 2026</span></p>
+      <p><a href="privacy/">Privacy policy</a> · <a href="changelog/">Release notes</a></p>
+      <p class="muted">Guides: <a href="offline-transcription/">offline transcription</a> · <a href="voice-messages/">voice messages</a> · <a href="video-subtitles/">video subtitles</a> · <a href="lectures/">lectures</a> · <a href="how-transcription-works/">how transcription works</a></p>
+    </div>
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <ul>
+        <li>Email <a href="mailto:ikuruhixohef89@gmail.com">ikuruhixohef89@gmail.com</a></li>
+        <li>Phone <a href="tel:+79880277097">+7 988 027-70-97</a></li>
+        <li>VK <a href="https://vk.com/wave_script">vk.com/wave_script</a></li>
+        <li>GitHub: <a href="https://github.com/ikuruhixohef89-tech/wavescript">ikuruhixohef89-tech/wavescript</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap credits">
+    <p>Whisper (OpenAI) and GigaAM (Sber) are available under the MIT licence.</p>
+    <p>Includes three.js (MIT), Canvas UI (MIT + Commons Clause), Paper Shaders (Apache-2.0), and the Cormorant Garamond, Geist, and JetBrains Mono fonts (SIL Open Font License 1.1). <a href="../assets/licenses/index.html">Third-party licences</a>.</p>
+  </div>
+</footer>
 </body>
 </html>

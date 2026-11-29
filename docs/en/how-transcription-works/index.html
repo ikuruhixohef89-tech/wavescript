@@ -9,30 +9,28 @@
   <link rel="alternate" hreflang="en" href="https://wavescript.vinceandbyte.fun/en/how-transcription-works/">
   <link rel="alternate" hreflang="ru" href="https://wavescript.vinceandbyte.fun/kak-ustroena-rasshifrovka/">
   <link rel="icon" href="../../assets/icon.png">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/landing-v2.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <div class="wrap header-row">
     <a class="brand" href="../../en/"><img src="../../assets/icon.png" alt="" width="34" height="34">WaveScript</a>
-    <nav aria-label="Navigation">
-      <a href="../../en/#features">Features</a>
-      <a href="../../en/#install">Installation</a>
-      <a href="../../en/#guides">Guides</a>
-    </nav>
-    <a class="language" hreflang="ru" lang="ru" href="../../kak-ustroena-rasshifrovka/">RU</a>
+    <nav class="nav" aria-label="Navigation"><ul><li class="nav-wide"><a href="../../en/#features">Features</a></li><li class="nav-wide"><a href="../../en/#install">Installation</a></li><li class="nav-wide"><a href="../../en/#guides">Guides</a></li></ul></nav>
+    <a class="btn btn-ghost btn-sm language" hreflang="ru" lang="ru" href="../../kak-ustroena-rasshifrovka/">RU</a>
+  </div>
   </header>
-  <main class="wrap" id="main"><article class="prose"><h1>How transcription works</h1>
+  <main class="legal-main" id="main"><div class="wrap"><article class="prose"><h1>How transcription works</h1>
 <p>WaveScript opens the selected audio track with FFmpeg-based tools and uses a local speech recognition model. GigaAM recognises Russian speech and Whisper supports several languages. You can use Whisper Medium to translate speech into English.</p>
 <h2>From audio to subtitles</h2><p>The engine detects speech, produces segments with time positions, and sends them to the app as they are ready. Subtitle export breaks the resulting text into timed captions. TXT, DOCX, and JSON are also available.</p>
 <h2>Speed and accuracy</h2><p>Runtime depends on the model, recording, and hardware. GigaAM can process Russian on a CPU, and Whisper can use compatible NVIDIA hardware. Speech recorded clearly is easier to recognise. To check a specific recording, try a short sample first.</p>
-<p>The <a href="../../kak-ustroena-rasshifrovka/">Russian article</a> includes the author's detailed benchmarks and methodology.</p><p><a class="primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download for Windows</a></p></article>
-  </main>
-  <footer class="wrap footer">
+<p>The <a href="../../kak-ustroena-rasshifrovka/">Russian article</a> includes the author's detailed benchmarks and methodology.</p><p><a class="btn btn-primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Download for Windows</a></p></article>
+  </div></main>
+  <footer class="site-footer"><div class="wrap article-footer">
     <a href="https://github.com/ikuruhixohef89-tech/wavescript">GitHub</a>
     <a href="https://github.com/ikuruhixohef89-tech/wavescript/releases">Releases</a>
     <a href="../../en/privacy/">Privacy</a>
     <a href="mailto:ikuruhixohef89@gmail.com">Support</a>
-  </footer>
+  </div></footer>
 </body>
 </html>
