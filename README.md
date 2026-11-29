@@ -16,7 +16,7 @@
 
 Скачайте и запустите `WaveScript_Setup.exe`. При первом использовании выбранной модели программа скачает её. После этого расшифровка работает без интернета. Установленная версия получает обновления через GitHub, а контрольная сумма установщика указана в описании релиза.
 
-О проблеме можно сообщить через кнопку в программе, в [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues) или по [почте](mailto:ikuruhixohef89@gmail.com).
+О проблеме можно сообщить через кнопку в программе, в [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues) или по [ВКонтакте](https://vk.com/wave_script).
 
 ## English
 
@@ -32,4 +32,4 @@
 
 Download and run `WaveScript_Setup.exe`. WaveScript downloads each recognition model when first used. Transcription works offline after that. The app checks GitHub for updates. The installer checksum is listed in the release notes.
 
-Report a problem from the app, in [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues), or by [email](mailto:ikuruhixohef89@gmail.com).
+Report a problem from the app, in [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues), or via [VK](https://vk.com/wave_script).
