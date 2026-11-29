@@ -6,7 +6,7 @@
 
 **Бесплатная расшифровка аудио и видео в текст и субтитры на Windows 10 и 11.** Записи обрабатываются на вашем компьютере. Все функции доступны без регистрации и ключа.
 
-**[Скачать WaveScript для Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Инструкции и системные требования](https://ikuruhixohef89-tech.github.io/wavescript/)
+**[Скачать WaveScript для Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Инструкции и системные требования](https://wavescript.vinceandbyte.fun/)
 
 - Расшифровывает записи любой длины. Можно поставить несколько файлов в очередь и сохранить все результаты за один раз.
 - Сохраняет текст в TXT, документы в DOCX, субтитры в SRT и VTT, данные в JSON.
@@ -22,7 +22,7 @@
 
 **Free audio and video transcription and subtitles for Windows 10 and 11.** Recordings are processed on your PC. Every feature is available without an account or an activation key.
 
-**[Download WaveScript for Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Guides and system requirements](https://ikuruhixohef89-tech.github.io/wavescript/en/)
+**[Download WaveScript for Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Guides and system requirements](https://wavescript.vinceandbyte.fun/en/)
 
 - Transcribe recordings of any length, queue multiple files, and save all results in one step.
 - Export plain text, Word documents, SRT and VTT subtitles, and JSON.
