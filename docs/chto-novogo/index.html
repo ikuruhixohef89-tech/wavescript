@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История версий · WaveScript</title>
+  <meta name="description" content="История версий с WaveScript для Windows.">
+  <link rel="canonical" href="https://ikuruhixohef89-tech.github.io/wavescript/chto-novogo/">
+  <link rel="alternate" hreflang="ru" href="https://ikuruhixohef89-tech.github.io/wavescript/chto-novogo/">
+  <link rel="alternate" hreflang="en" href="https://ikuruhixohef89-tech.github.io/wavescript/en/changelog/">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="34" height="34">WaveScript</a>
+    <nav aria-label="Навигация">
+      <a href="../#features">Возможности</a>
+      <a href="../#install">Установка</a>
+      <a href="../#guides">Руководства</a>
+    </nav>
+    <a class="language" hreflang="en" lang="en" href="../en/changelog/">EN</a>
+  </header>
+  <main class="wrap" id="main"><article class="prose">
+      <h1>Что нового в WaveScript</h1><h2>2.4.0 · Бесплатный WaveScript</h2><p>Все возможности доступны без активации. <a href="https://github.com/ikuruhixohef89-tech/wavescript/releases/tag/v2.4.0">Установщик и контрольная сумма на GitHub</a>.</p>
+      <p>История версий программы, от новой к старой. Установленная программа сама предлагает обновиться, когда выходит новая версия; скачивать установщик заново не нужно. Все версии установщика лежат на <a href="https://github.com/ikuruhixohef89-tech/wavescript/releases">странице релизов на GitHub</a>.</p>
+
+      <h2 id="v2.3.0">Версия 2.3.0</h2>
+      <p class="muted"><time datetime="2026-11-13">13 ноября 2026</time> · предыдущая версия</p>
+      <ul>
+        <li>Библиотека FFmpeg, через которую программа читает аудио и видео, теперь собрана без видеокодировщиков x264 и x265: программе они не нужны, все форматы открываются как раньше.</li>
+        <li>В настройках появился пункт «Лицензии»: список открытых компонентов программы, их версии и тексты лицензий.</li>
+        <li>Установщик стал больше примерно на 24 МБ: в новой сборке FFmpeg библиотеки крупнее.</li>
+      </ul>
+      <p>Контрольная сумма SHA-256 установщика: <code style="overflow-wrap: anywhere">1290bdd7bafddee22b1151ef6bfd247d7fb8934654ff6af1f4292794d8be65d9</code>. Её можно сверить со скачанным файлом.</p>
+      <p>Установщик проверен на VirusTotal: 67 из 68 антивирусных движков не нашли угроз, один (Deep Instinct, эвристика на основе машинного обучения) пометил файл как вредоносный. Вероятно, это ложное срабатывание: установщик не подписан платным сертификатом, и на такие файлы эвристики реагируют чаще. <a href="https://www.virustotal.com/gui/file/1290bdd7bafddee22b1151ef6bfd247d7fb8934654ff6af1f4292794d8be65d9" rel="noopener">Открыть отчёт VirusTotal</a>.</p>
+
+      <h2 id="v2.2.2">Версия 2.2.2</h2>
+      <p class="muted"><time datetime="2026-11-05">5 ноября 2026</time></p>
+      <ul>
+        <li>Модели снова скачиваются на компьютерах, где в Windows не хватает корневых сертификатов (урезанные сборки, давно не обновлявшаяся система). Раньше загрузка сразу обрывалась с ошибкой «Не удалось скачать модель».</li>
+        <li>Если скачать модель всё же не получилось, программа объясняет почему (сертификат, долгое ожидание, обрыв связи, нет места на диске) и подсказывает, что сделать. Причина попадает в отчёт о проблеме.</li>
+      </ul>
+
+      <h2 id="v2.2.1">Версия 2.2.1</h2>
+      <p class="muted"><time datetime="2026-10-31">31 октября 2026</time></p>
+      <ul>
+        <li>Кнопка «Попробовать на примере» на пустом экране: программа за секунды расшифрует короткую встроенную запись, и сразу видно, как она работает.</li>
+        <li>Понятный первый запуск: программа говорит, что модель скачивается один раз, показывает прогресс и оставшееся время, а после обрыва связи предлагает «Продолжить».</li>
+        <li>Выбор звуковой дорожки для фильмов и видео с несколькими языками. Субтитры сохраняются с пометкой языка, например «Фильм.eng.srt».</li>
+        <li>Подсказка про предел 15 минут в бесплатной версии: о длинном файле программа предупреждает заранее.</li>
+        <li>Можно оставить отзыв: программа открывает письмо на почту поддержки, сама ничего не отправляет.</li>
+        <li>Обновления приходят и через этот сайт, если GitHub недоступен.</li>
+      </ul>
+
+      <h2 id="v2.2.0">Версия 2.2.0</h2>
+      <p class="muted"><time datetime="2026-10-22">22 октября 2026</time></p>
+      <ul>
+        <li>Очередь: можно добавить сразу несколько файлов, они расшифруются один за другим (Pro).</li>
+        <li>Сохранение в Word и JSON (Pro).</li>
+        <li>Кнопка «Открыть папку» после сохранения.</li>
+        <li>Программа запоминает ваши настройки между запусками.</li>
+        <li>Понятные сообщения об ошибках и кнопка «Скопировать диагностику» для письма в поддержку.</li>
+        <li>Покупка и поддержка перешли на сайт и почту, Telegram больше не нужен.</li>
+      </ul>
+
+      <h2 id="v2.1.0">Версия 2.1.0</h2>
+      <p class="muted"><time datetime="2026-10-16">16 октября 2026</time></p>
+      <ul>
+        <li>Новая модель GigaAM для русской речи. На компьютере без видеокарты она точнее и примерно в 3 раза быстрее, чем Whisper Small.</li>
+        <li>Whisper больше не теряет точки в длинных записях.</li>
+        <li>Словарь терминов в настройках (шестерёнка вверху): можно подсказать программе имена и слова, которые она должна писать правильно. Пользоваться им не обязательно.</li>
+      </ul>
+
+      <h2 id="v2.0.1">Версия 2.0.1</h2>
+      <p class="muted"><time datetime="2026-10-15">15 октября 2026</time></p>
+      <ul>
+        <li>Кнопка «Сообщить о проблеме».</li>
+        <li>Программа показывает, сколько примерно осталось до конца расшифровки.</li>
+        <li>Предупреждение, если без видеокарты расшифровка пойдёт медленно.</li>
+      </ul>
+
+      <h2 id="v2.0.0">Версия 2.0.0</h2>
+      <p class="muted"><time datetime="2026-10-13">13 октября 2026</time></p>
+      <ul>
+        <li>Первая версия с новым интерфейсом.</li>
+      </ul>
+
+      <div class="cta-box">
+        <p>WaveScript бесплатно обрабатывает запись целиком и сохраняет текст и субтитры.</p>
+        <p><a class="btn btn-primary" href="https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe">Скачать бесплатно для Windows</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <a href="https://github.com/ikuruhixohef89-tech/wavescript">GitHub</a>
+    <a href="https://github.com/ikuruhixohef89-tech/wavescript/releases">Releases</a>
+    <a href="../privacy/">Конфиденциальность</a>
+    <a href="mailto:ikuruhixohef89@gmail.com">Поддержка</a>
+  </footer>
+</body>
+</html>

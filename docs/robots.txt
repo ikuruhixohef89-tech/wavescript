@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ikuruhixohef89-tech.github.io/wavescript/sitemap.xml

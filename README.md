@@ -1,43 +1,35 @@
 # WaveScript
 
-**Расшифровка аудио и видео в текст и субтитры для Windows 10 и 11. Всё считается на вашем компьютере: записи никуда не загружаются.**
+[Русский](#русский) · [English](#english)
 
-Сайт: **[wavescript.vinceandbyte.fun](https://wavescript.vinceandbyte.fun/)** · [Скачать последнюю версию](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest/download/WaveScript_Setup.exe)
+## Русский
 
-## Что умеет
-- Превращает лекции, интервью, подкасты, созвоны и голосовые сообщения в текст.
-- Работает без интернета (интернет нужен только чтобы скачать программу и модель распознавания, активировать Pro и проверять обновления).
-- Понимает MP3, WAV, M4A, OGG, FLAC, AAC, WMA, MP4, MKV, MOV, AVI, WEBM и другие форматы. У фильмов с несколькими звуковыми дорожками можно выбрать нужную.
-- Для русской речи использует модель GigaAM от Сбера, она быстро работает даже без видеокарты. Для других языков (английский, украинский, немецкий и около 15 всего) есть модели Whisper. Язык можно определить автоматически, расшифровку можно сразу перевести на английский.
-- Использует видеокарту NVIDIA, если она есть (ускорение до ~30× от длины записи; на обычном процессоре русская речь с GigaAM до ~10×; замеры автора на одном компьютере, у вас будет иначе).
-- Интерфейс на русском и английском, программа сама сообщает об обновлениях.
+**Бесплатная расшифровка аудио и видео в текст и субтитры на Windows 10 и 11.** Записи обрабатываются на вашем компьютере. Все функции доступны без регистрации и ключа.
 
-## Бесплатно и Pro
-- **Бесплатно:** первые 15 минут каждой записи, все модели распознавания, текст (TXT) и копирование.
-- **Pro:** запись любой длины, субтитры SRT и VTT, очередь из нескольких файлов, экспорт в Word (DOCX) и JSON. Разовая покупка, лицензия бессрочная, без подписки, ключ работает на двух компьютерах. Цена и покупка на [сайте](https://wavescript.vinceandbyte.fun/).
+**[Скачать WaveScript для Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Инструкции и системные требования](https://ikuruhixohef89-tech.github.io/wavescript/)
 
-## Установка
-1. Скачайте `WaveScript_Setup.exe` из [последнего релиза](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest) и запустите (около 59 МБ).
-2. **Если Windows показывает «Система Windows защитила ваш компьютер»** (Windows protected your PC): установщик пока не подписан платным сертификатом. Нажмите **«Подробнее»** (More info), затем **«Выполнить в любом случае»** (Run anyway).
+- Расшифровывает записи любой длины. Можно поставить несколько файлов в очередь и сохранить все результаты за один раз.
+- Сохраняет текст в TXT, документы в DOCX, субтитры в SRT и VTT, данные в JSON.
+- Открывает MP3, WAV, M4A, OGG, FLAC, AAC, MP4, MKV, MOV, AVI, WebM и другие форматы. В видео с несколькими звуковыми дорожками можно выбрать нужную.
+- Использует GigaAM для русской речи и Whisper для других языков. Whisper Medium может перевести речь на английский. Поддерживается ускорение на совместимых видеокартах NVIDIA.
+- Интерфейс на русском и английском. На пустом экране есть кнопка «Попробовать на примере».
 
-![Предупреждение Windows SmartScreen: нажмите «Выполнить в любом случае»](docs/smartscreen.png)
+Скачайте и запустите `WaveScript_Setup.exe`. При первом использовании выбранной модели программа скачает её. После этого расшифровка работает без интернета. Установленная версия получает обновления через GitHub, а контрольная сумма установщика указана в описании релиза.
 
-3. При первом запуске программа один раз скачает модель распознавания (от 140 МБ до 1,5 ГБ, в зависимости от выбранной). Кнопка «Попробовать на примере» на пустом экране покажет результат за несколько секунд.
-
-Проверка файла: SHA-256 и результат VirusTotal для каждой версии указаны на [сайте](https://wavescript.vinceandbyte.fun/) и в описании релиза.
-
-## Если что-то не работает
-- В окне программы нажмите значок «Сообщить о проблеме»: программа подготовит письмо с диагностикой (без ваших записей и без текста расшифровок), вы сами решаете, отправлять ли его.
-- Или напишите на почту поддержки, адрес указан на [сайте](https://wavescript.vinceandbyte.fun/) и в письме из программы.
-- Новости и вопросы: [группа ВКонтакте](https://vk.com/wave_script) или вкладка Issues этого репозитория.
-
-## Документы
-- [Оферта и политика конфиденциальности](OFERTA.md)
-- Страницы на сайте: [руководство «Расшифровка аудио без интернета»](https://wavescript.vinceandbyte.fun/rasshifrovka-audio-bez-interneta/), [расшифровка голосовых сообщений](https://wavescript.vinceandbyte.fun/rasshifrovat-golosovoe-soobshchenie/), [субтитры к видео](https://wavescript.vinceandbyte.fun/subtitry-k-video/)
-
----
+О проблеме можно сообщить через кнопку в программе, в [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues) или по [почте](mailto:ikuruhixohef89@gmail.com).
 
 ## English
-**WaveScript** turns audio and video recordings (lectures, interviews, podcasts, calls, voice messages) into text and subtitles, entirely offline on your Windows 10/11 PC. Nothing is uploaded. It uses Sber's GigaAM model for Russian and Whisper models for about 15 other languages, with optional NVIDIA GPU acceleration. The free version transcribes the first 15 minutes of each recording; Pro (one-time purchase, perpetual licence) removes the limit and adds SRT/VTT subtitles, a file queue and Word/JSON export.
 
-Website (Russian): https://wavescript.vinceandbyte.fun/ · Download: [latest release](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest). The installer is not signed with a paid code-signing certificate yet, so Windows SmartScreen may ask for confirmation ("More info" → "Run anyway").
+**Free audio and video transcription and subtitles for Windows 10 and 11.** Recordings are processed on your PC. Every feature is available without an account or an activation key.
+
+**[Download WaveScript for Windows](https://github.com/ikuruhixohef89-tech/wavescript/releases/latest)** · [Guides and system requirements](https://ikuruhixohef89-tech.github.io/wavescript/en/)
+
+- Transcribe recordings of any length, queue multiple files, and save all results in one step.
+- Export plain text, Word documents, SRT and VTT subtitles, and JSON.
+- Open MP3, WAV, M4A, OGG, FLAC, AAC, MP4, MKV, MOV, AVI, WebM and other formats. Pick the audio track you want in a video with multiple tracks.
+- Use GigaAM for Russian speech and Whisper for other languages. Whisper Medium can translate speech into English. Compatible NVIDIA GPUs can accelerate transcription.
+- Switch between English and Russian or try the built-in sample.
+
+Download and run `WaveScript_Setup.exe`. WaveScript downloads each recognition model when first used. Transcription works offline after that. The app checks GitHub for updates. The installer checksum is listed in the release notes.
+
+Report a problem from the app, in [Issues](https://github.com/ikuruhixohef89-tech/wavescript/issues), or by [email](mailto:ikuruhixohef89@gmail.com).
